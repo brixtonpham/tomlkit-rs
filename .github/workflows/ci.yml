@@ -46,7 +46,7 @@ jobs:
       - name: Standalone smoke test (without upstream tomlkit installed)
         run: |
           python -c "import tomlkit_rs as tk; d = tk.parse('# hi\na = 1\n'); d['a'] = 2; assert d.as_string() == '# hi\na = 2\n'"
-          python -c "import tomlkit_rs as tk; tk.parse('a = [1')" 2>/dev/null && exit 1 || true
+          python -c "import tomlkit_rs as tk; exec('try:\n tk.parse(\"a = [1\")\n raise AssertionError(\"expected ParseError\")\nexcept tk.ParseError:\n pass')"
       - name: Full parity test suite (with upstream tomlkit)
         run: |
           python -m pip install tomlkit
