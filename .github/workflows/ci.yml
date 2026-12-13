@@ -44,9 +44,17 @@ jobs:
       - run: maturin build --release --out dist
       - run: python -m pip install --no-index --find-links dist tomlkit-rs
       - name: Standalone smoke test (without upstream tomlkit installed)
+        shell: python
         run: |
-          python -c "import tomlkit_rs as tk; d = tk.parse('# hi\na = 1\n'); d['a'] = 2; assert d.as_string() == '# hi\na = 2\n'"
-          python -c "import tomlkit_rs as tk; exec('try:\n tk.parse(\"a = [1\")\n raise AssertionError(\"expected ParseError\")\nexcept tk.ParseError:\n pass')"
+          import tomlkit_rs as tk
+          d = tk.parse("# hi\na = 1\n")
+          d["a"] = 2
+          assert d.as_string() == "# hi\na = 2\n"
+          try:
+              tk.parse("a = [1")
+              raise AssertionError("expected ParseError")
+          except tk.ParseError:
+              pass
       - name: Full parity test suite (with upstream tomlkit)
         run: |
           python -m pip install tomlkit
