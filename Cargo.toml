@@ -1,0 +1,30 @@
+[package]
+name = "tomlkit-rs"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+description = "Fast, style-preserving Rust drop-in replacement for Python's tomlkit, backed by toml_edit and PyO3"
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/brixtonpham/tomlkit-rs"
+keywords = ["toml", "tomlkit", "toml_edit", "pyo3", "python"]
+categories = ["parsing", "encoding"]
+
+[lib]
+name = "tomlkit_rs"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+pyo3 = { version = "0.30", optional = true, features = ["abi3-py39"] }
+toml_edit = "0.25"
+
+[features]
+default = []
+python = ["dep:pyo3"]
+extension-module = ["python", "pyo3/extension-module"]
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+opt-level = 3
+strip = "symbols"
