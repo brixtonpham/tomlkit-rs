@@ -1,5 +1,10 @@
 # tomlkit-rs
 
+[![PyPI version](https://img.shields.io/pypi/v/tomlkit-rs.svg)](https://pypi.org/project/tomlkit-rs/)
+[![PyPI downloads/month](https://img.shields.io/pypi/dm/tomlkit-rs.svg)](https://pypistats.org/packages/tomlkit-rs)
+[![Total downloads](https://static.pepy.tech/badge/tomlkit-rs)](https://pepy.tech/projects/tomlkit-rs)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/brixtonpham/tomlkit-rs/blob/main/LICENSE)
+
 Fast, style-preserving Rust drop-in replacement for Python's [`tomlkit`](https://github.com/python-poetry/tomlkit), backed by Cargo's [`toml_edit`](https://docs.rs/toml_edit) crate and PyO3 (`abi3-py39`, `#![forbid(unsafe_code)]`).
 
 ## Benchmarks
